@@ -1,0 +1,91 @@
+1
+00:00:00,800 --> 00:00:03,300
+What if a data centre opened near you?
+
+2
+00:00:07,200 --> 00:00:08,900
+This is a map of Malaysia.
+
+3
+00:00:09,100 --> 00:00:11,200
+Pick your state, and one appears.
+
+4
+00:00:12,200 --> 00:00:13,150
+Take Johor.
+
+5
+00:00:13,300 --> 00:00:16,600
+At one hundred megawatts, it uses as much power
+
+6
+00:00:16,600 --> 00:00:19,100
+as a hundred and eighty thousand homes.
+
+7
+00:00:19,250 --> 00:00:22,400
+That is sixteen percent of all the homes in the state.
+
+8
+00:00:23,000 --> 00:00:26,900
+And every day, more than one Olympic pool of tap water.
+
+9
+00:00:27,700 --> 00:00:30,300
+So people worry, and that is fair.
+
+10
+00:00:30,600 --> 00:00:34,100
+Johor no longer approves new sites that cool with tap water.
+
+11
+00:00:34,600 --> 00:00:36,100
+But design matters.
+
+12
+00:00:36,250 --> 00:00:38,300
+Cool the chips with liquid instead,
+
+13
+00:00:38,550 --> 00:00:41,000
+and the tap water drops by ninety-seven percent.
+
+14
+00:00:41,900 --> 00:00:43,900
+It still needs the power.
+
+15
+00:00:44,000 --> 00:00:47,300
+And it only keeps one to two hundred permanent jobs.
+
+16
+00:00:48,000 --> 00:00:49,700
+Every state gets its own.
+
+17
+00:00:49,900 --> 00:00:51,500
+Twin towers for Selangor.
+
+18
+00:00:51,650 --> 00:00:53,400
+A clock tower for Melaka.
+
+19
+00:00:53,550 --> 00:00:55,300
+A longhouse for Sarawak.
+
+20
+00:00:55,500 --> 00:00:57,000
+A mountain for Sabah.
+
+21
+00:00:58,000 --> 00:01:01,100
+This guide supports data centres that are built well.
+
+22
+00:01:01,300 --> 00:01:02,700
+So don't just trust it.
+
+23
+00:01:03,000 --> 00:01:05,100
+Tap your state, and check the numbers.

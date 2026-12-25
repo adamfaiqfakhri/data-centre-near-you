@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en-MY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data centre near you</title>
+<meta name="claude:search" content="A 3D map of Malaysia. Tap a state and a data centre appears on it, with the electricity, tap water and permanent jobs in everyday terms. A slider changes its size and moves the pictures live. One button shows a better design, and the full costs, benefits and sources are below. Teal sea, pale land, yellow highlight. Also a data centre impact calculator.">
+<style>
+/* Archivo, SIL Open Font License 1.1, embedded so no request goes to a font server */
+@font-face{font-family:Archivo;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,@@FONT@@) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12130f);--ink:light-dark(#141410,#f6f4ea);--soft:light-dark(#f3f1e8,#22241d);--line:light-dark(#141410,#f6f4ea);--water:light-dark(#0f62a8,#6db9f2);--bad:light-dark(#b3261e,#ff9a8c);--ok:light-dark(#17663a,#7fd6a0);--track:light-dark(#dcd9cb,#3b3e33);--act:light-dark(#141410,#ffd23f);--onact:light-dark(#fff,#141410)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0}h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;text-wrap:balance;max-width:14em}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px;line-height:1.25;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}a{color:inherit;text-underline-offset:3px}small{font-size:14px;line-height:1.45;display:block}
+button,select{font:inherit;font-weight:600;min-height:48px;cursor:pointer;border-radius:0}
+:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+
+#stage{position:relative;height:100vh;height:100svh;min-height:560px;background:#0f3f46;color:#fff;overflow:hidden}
+#stage :focus-visible{outline-color:#ffd23f}#stage #card :focus-visible{outline-color:#0f62a8}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#head{position:absolute;top:0;left:0;right:0;padding:28px max(4vw,16px) 0;display:flex;justify-content:space-between;gap:16px 32px;align-items:flex-start;pointer-events:none}
+#head>*{pointer-events:auto}#head p{margin:8px 0 0;font-size:18px}
+#state{background:#0f3f46;color:#fff;border:2px solid #fff;padding:0 12px;max-width:260px}
+.picked #head{display:none}
+#pause{display:none;position:absolute;left:max(4vw,16px);top:12px;min-height:44px;padding:0 14px;background:#0f3f46;border:0;color:#fff;font-size:15px}.picked #pause:not([hidden]){display:block}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#who{position:absolute;left:0;bottom:0;padding:0 max(4vw,16px) 18px;max-width:560px;font-size:14px;line-height:1.45}
+#labels button{position:absolute;left:0;top:0;border:0;background:none;padding:9px 6px;min-height:0;color:#141410;font-size:14px;line-height:1.2;white-space:nowrap}
+#labels span{background:#fff;padding:3px 7px;display:block}#labels .on span,#labels button:hover span{background:#ffd23f}
+#card{max-height:calc(100% - 24px);overflow-y:auto;position:absolute;right:max(4vw,16px);top:50%;transform:translateY(-50%);width:372px;background:#fff;opacity:.999;/* keeps some browsers from skipping the map behind it */color:#141410;padding:24px 26px 14px}
+#card h2{font-size:32px}#card>p{margin:4px 0 0;font-size:16px}
+#card #local{margin-top:4px;font-weight:600}
+#facts{margin:14px 0 4px;padding:0;list-style:none}#facts li{padding:10px 0;border-top:1px solid #d5d2c4}
+#facts b{display:block;white-space:nowrap;font-size:30px;line-height:1.05;font-weight:800}#facts span{font-size:16px;line-height:1.35;display:block;margin-top:3px}#facts .new{color:#17663a}#card,#card *{--track:#d9d5c6;--water:#0f62a8;--ink:#141410;--act:#141410}#card #what{align-items:baseline;margin-top:8px;font-size:17px;font-weight:600;cursor:pointer}#card #what b{font-size:20px;font-weight:800}#mw{margin:-2px 0 0}#facts li{display:grid;grid-template-columns:auto minmax(0,150px);justify-content:space-between;align-items:center;gap:0 14px}#facts span{grid-column:1/-1}
+@media(min-width:821px) and (max-height:760px){#card{padding:16px 24px 6px}#facts{margin:8px 0 2px}#facts li{padding:6px 0}#facts b{font-size:24px}#facts span{font-size:14px;line-height:1.35}#card #here{margin-bottom:8px}}
+.ic{display:block;width:100%;height:auto;overflow:visible}.i{transform-box:fill-box;transform-origin:50% 100%}.i.on{animation:pop .32s ease-out}.wave{animation:wave 2.4s linear infinite}.still .wave{animation-play-state:paused}
+@keyframes pop{0%{transform:none}35%{transform:scale(.86,1.3)}70%{transform:scale(1.12,.9)}}@keyframes wave{to{transform:translateX(-23px)}}
+.ic .off{fill:var(--track)}#facts .ic{max-height:22px}#card #here{font-size:15px;line-height:1.4;margin:0 0 14px}#here a{font-weight:600}
+#card button{width:100%;padding:8px 14px}#better{background:#141410;color:#fff;border:2px solid #141410}#better[aria-pressed=true]{background:#fff;color:#141410}
+#card button:active{transform:translateY(2px)}
+#card .links{display:flex;justify-content:space-between;gap:16px;margin-top:10px}#card .links>*{width:auto;display:inline-flex;align-items:center;min-height:44px;font-weight:600;background:none;border:0;padding:0;color:#141410;text-decoration:underline;font-size:16px}
+
+.wrap{padding:56px max(5vw,16px)}.wrap>*{max-width:1080px;margin-inline:auto}.wrap>p{margin-top:10px;max-width:1080px}
+#compare{margin-top:20px}#compare h3{font-size:22px;margin-bottom:14px}#compare p{margin:12px 0 16px;font-size:16px}#companies{margin-block:56px}#companies h2{margin-bottom:10px}#companies small{margin-top:14px;max-width:80ch}#compare .bar{grid-template-columns:minmax(0,150px) minmax(0,1fr) 104px}
+details{border-bottom:2px solid var(--track)}details.top{margin-top:24px;border-top:2px solid var(--track)}
+summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 24px;gap:16px;align-items:center;padding:20px 0;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary b{font-size:21px;font-weight:800;line-height:1.25}summary span{font-size:17px;line-height:1.35}
+summary::after{content:"+";font-size:30px;font-weight:600;line-height:1;text-align:right}[open]>summary::after{content:"\2212"}
+summary:hover b{text-decoration:underline;text-underline-offset:4px}.in{padding:4px 0 36px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}fieldset{border:0;margin:0;padding:0}legend,label.t{font-weight:800;padding:0;margin-bottom:8px;display:block}
+.seg{display:grid;gap:4px}.seg.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg label{position:relative;display:grid;place-items:center;min-height:52px;padding:6px;background:var(--soft);cursor:pointer;text-align:center;line-height:1.25;font-size:16px}
+.seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg label:has(:checked){background:var(--act);color:var(--onact);font-weight:600}.seg label:has(:focus-visible){outline:3px solid var(--water);outline-offset:2px}
+.row{display:flex;justify-content:space-between;gap:12px}.row b{white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:grab;--bar:linear-gradient(var(--act) 0 0) 0/var(--p) 100% no-repeat var(--track)}input[type=range]:active{cursor:grabbing}
+::-webkit-slider-runnable-track{height:12px;background:var(--bar)}::-moz-range-track{height:12px;background:var(--bar)}
+::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-9px;border:3px solid var(--ink);background:#ffd23f;transition:transform .12s ease-out}::-moz-range-thumb{box-sizing:border-box;width:30px;height:30px;border:3px solid var(--ink);border-radius:0;background:#ffd23f;transition:transform .12s ease-out}
+:active::-webkit-slider-thumb{transform:scale(1.18,.88)}:active::-moz-range-thumb{transform:scale(1.18,.88)}:disabled::-webkit-slider-thumb{background:var(--track)}:disabled::-moz-range-thumb{background:var(--track)}input:disabled{cursor:not-allowed}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}.item p:last-child{margin-bottom:0}
+.big{font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.1;margin:0 0 8px}
+.bar{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 92px;gap:12px;align-items:center;margin:8px 0;font-size:15px;line-height:1.3}
+.bar i{display:block;height:22px;background:var(--track)}.bar i u{display:block;height:100%;background:var(--ink);transition:width .5s cubic-bezier(.2,.8,.2,1)}.bar i.w u{background:var(--water)}.bar b{text-align:right}
+ul.rules{list-style:none;padding:0;margin:0;display:grid;gap:12px}.rules li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px}
+.pass{color:var(--ok);font-weight:800}.fail{color:var(--bad);font-weight:800}.ask{font-weight:800}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--track)}th{font-weight:800}
+#levers td:not(:first-child),#levers th:not(:first-child){text-align:right;padding-right:0;padding-left:10px}
+footer{background:#141410;color:#fff}footer .two{gap:32px 48px}footer h2{font-size:22px;margin-bottom:10px}footer p{font-size:16px}
+@media(max-width:820px){
+#head{padding-top:18px;flex-wrap:wrap}#head p{font-size:16px;margin-top:4px}#state{max-width:none;min-height:44px}
+#labels button{font-size:13px}
+#card{left:0;right:0;top:auto;bottom:0;transform:none;width:auto;padding:16px 16px 10px}#card h2{font-size:24px}#card>p{font-size:14px;margin-top:2px}#card #local{margin-top:0;font-size:15px;line-height:1.35}#card #what{margin-top:2px;font-size:15px}
+#facts{margin:8px 0 2px}#facts li{padding:6px 0}#facts b{font-size:22px}#facts span{font-size:14px;margin:2px 0 0}#card #here{font-size:14px;margin-bottom:10px}#compare .bar{grid-template-columns:minmax(0,1fr) auto}#companies{margin-block:40px}
+.two,form{grid-template-columns:minmax(0,1fr)}.wrap{padding-block:36px}summary{grid-template-columns:minmax(0,1fr) 24px;gap:2px 12px;padding:16px 0}summary span{grid-row:2;grid-column:1}summary::after{grid-row:1/3;grid-column:2}
+.bar{grid-template-columns:minmax(0,1fr) auto}.bar i{grid-row:2;grid-column:1/-1}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--track)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l) ": ";font-weight:600}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}::-webkit-slider-thumb{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<section id="stage" aria-label="Map of Malaysia">
+<canvas id="map" aria-hidden="true"></canvas>
+<div id="labels"></div>
+<div id="head"><div><h1>What if a data centre opened near you?</h1><p id="hint">Tap your state.</p></div>
+<select id="state" aria-label="Choose a state from a list"><option value="">Choose from a list</option></select></div>
+<p id="who">Made by Adam (<a href="https://github.com/adamfaiqfakhri">@adamfaiqfakhri</a>). I support data centres when they are built well, so this is not a neutral guide. The downsides are included.</p>
+<button type="button" id="pause">Pause motion</button>
+<div id="card" hidden>
+<h2 id="name" tabindex="-1"></h2>
+<label class="row" for="mw" id="what"><span id="size"></span><b id="oMw"></b></label>
+<input type="range" id="mw" min="10" max="300" step="10">
+<p id="local"></p>
+<ul id="facts"></ul>
+<p id="here"></p>
+<button type="button" id="better" aria-pressed="false">Show a better design</button>
+<p id="say" class="sr" aria-live="polite"></p>
+<div class="links"><a href="#depth">See the details</a><button type="button" id="back">Back to the map</button></div>
+</div>
+</section>
+
+<main id="depth" class="wrap" hidden>
+<h2 id="dname"></h2>
+<div class="two" id="compare">
+<div><h3 id="pTitle"></h3><div id="pGrid"></div><p id="pNote"></p><div id="pBars"></div></div>
+<div><h3 id="wTitle"></h3><div id="wGrid"></div><p id="wNote"></p><div id="wBars"></div></div>
+</div>
+<section id="companies"><h2 id="cname"></h2>
+<table class="stack" id="ctable"><thead><tr><th>Company</th><th>Where</th><th>Status</th><th>Source</th></tr></thead><tbody></tbody></table>
+<p id="cnone" hidden></p>
+<small>From public reports, checked on 26 December 2026. It is not a full list, and plans change. The numbers on this page describe a typical design, not any of these companies' sites. Naming a company does not mean it supports this page. The building on the map is a drawing inspired by the state.</small></section>
+<h2>Want to know more?</h2>
+<p>Open any row. The numbers are estimates.</p>
+<details class="top" id="d-design"><summary><b>Change the design</b><span id="s-design"></span></summary><div class="in">
+<form id="f">
+<fieldset><legend>Cooling</legend><div class="seg three" id="cools"></div></fieldset>
+<div><div class="row"><label class="t" for="renew">Renewable power</label><b id="oRen"></b></div><input type="range" id="renew" min="0" max="100" step="5"></div>
+<div><div class="row"><label class="t" for="recycled">Recycled water</label><b id="oRec"></b></div><input type="range" id="recycled" min="0" max="100" step="5"><small id="recNote"></small></div>
+<div><div class="row"><label class="t" for="full">How busy it is</label><b id="oFull"></b></div><input type="range" id="full" min="20" max="100" step="5"></div>
+</form></div></details>
+<details><summary><b>What it takes</b><span id="s-costs"></span></summary><div class="in two" id="costs"></div></details>
+<details><summary><b>What it brings</b><span id="s-gains"></span></summary><div class="in two" id="gains"></div></details>
+<details><summary><b>Does it meet the rules and targets?</b><span id="s-rules"></span></summary><div class="in"><ul class="rules" id="rules"></ul></div></details>
+<details><summary><b>What makes one better?</b><span id="s-cmp"></span></summary><div class="in two"><div><h3>Your design against a basic one</h3><div id="cmp"></div></div>
+<div><h3>Each change on its own</h3><table id="levers"><thead><tr><th>Change</th><th>Power</th><th>Tap water</th><th>Carbon</th></tr></thead><tbody></tbody></table><small style="margin-top:8px">A basic site has cooling towers, tap water and 30% renewable power. Renewable power is counted over a year. At night the site still draws on the shared grid.</small></div></div></details>
+<details><summary><b>Why does cooling matter so much?</b><span>Heat leaves by using water or more power</span></summary><div class="in two" id="cooling"></div></details>
+<details><summary><b>Which worries are fair?</b><span>Water, noise and few jobs, mostly yes</span></summary><div class="in two">
+@@WORRY@@
+</div></details>
+<details><summary><b>Where do the numbers come from?</b><span>Every input, its source and what is missing</span></summary><div class="in">
+<p>Electricity = computer megawatts × how busy × power overhead × 8,760 hours. Water = computer megawatt-hours × litres per kilowatt-hour. Everything else follows from those two.</p>
+<table class="stack" id="src"><thead><tr><th>Input</th><th>Value</th><th>Kind</th><th>Where from</th></tr></thead><tbody></tbody></table>
+<h3 style="margin-top:28px">What this leaves out</h3><ul>
+<li>Spare grid capacity at each substation is not published, so this cannot tell you whether your local grid has room.</li>
+<li>Reserve margins for some states are old, and none was found for Perak, Sabah or Sarawak.</li>
+<li>Water used at power stations, diesel burned in backup generators and carbon from construction are not counted.</li>
+<li>Tax is not estimated. Company profits are not published, and it is not public which sites hold tax incentives.</li>
+<li>Real sites differ by design, weather and tenant. Treat results as rough sizes, not predictions.</li></ul>
+<small>Figures checked on 26 December 2026. Rules and tariffs are changing quickly.</small></div></details>
+</main>
+<footer class="wrap"><div class="two">
+<div id="privacy"><h2>Privacy</h2><p>This site sets no cookies, saves nothing on your device, uses no tracking and asks for no personal details. What you pick stays in your browser until you close the page. The company hosting the page may keep standard visit logs.</p></div>
+<div id="terms"><h2>Terms of use</h2><p>This is an educational estimate, not engineering, legal, planning or investment advice. Figures come from the sources listed and may be wrong or out of date, so check them before relying on them. It describes typical designs, not any real site or company. Use it at your own risk.</p><p>Send corrections to <a href="https://github.com/adamfaiqfakhri">@adamfaiqfakhri</a> on GitHub. The map is a simplified drawing, with Sabah and Sarawak moved closer to fit and drawn smaller on phones, and markers do not show real sites or buildings. Company names belong to their owners. State shapes: Department of Statistics Malaysia. 3D library: three.js, MIT. Typeface: Archivo, SIL Open Font License.</p></div>
+</div></footer>
+<script id="model">
+@@MODEL@@@@COMPANIES@@</script>
+<script>/* three.js r160, MIT License, Copyright 2010-2023 Three.js Authors */
+@@THREE@@</script>
+<script>
+{
+const MAP=@@MAP@@;
+@@LOOKS@@
+@@MAPJS@@
+@@PAGEJS@@
+}
+</script>
+</body>
+</html>
