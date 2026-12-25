@@ -2,7 +2,7 @@
 
 [![3D map with a 100 MW data centre in Johor](media/screenshot.jpg)](media/launch-video.mp4)
 
-[Watch the launch video](media/launch-video.mp4) (voice: elevenlabs.io)
+**[Open the live site](https://adamfaiqfakhri.github.io/data-centre-near-you/)** · [Watch the launch video](media/launch-video.mp4) (voice: elevenlabs.io)
 
 A 3D map of Malaysia for the public. Tap a state, drag the size slider and see what a data centre there would use and bring, then open the details for the full costs, benefits, rules and sources. It openly supports well-built data centres and shows the downsides.
 
