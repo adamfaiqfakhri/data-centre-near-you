@@ -101,6 +101,7 @@ function free(){
  return phone?{x:16,y:16,w:W-32,h:Math.max(120,H-$('card').offsetHeight-32)}:{x:32,y:48,w:W-$('card').offsetWidth-120,h:H-96};
 }
 function pick(k,focus=true){
+ if(k)countUse();
  s={...s,...BASIC,state:k};
  $('stage').classList.toggle('picked',!!k);$('card').hidden=$('depth').hidden=!k;$('who').hidden=!!k;$('state').value=k;
  for(const i of['nH','gH','nP','gP','nJ','pGrid','wGrid']){const m=moving.get(i);if(m)m.v=0}
@@ -109,7 +110,7 @@ function pick(k,focus=true){
 // The big pictures fill up when you reach them, not before you can see them.
 new IntersectionObserver(e=>{bigSeen=e[0].isIntersecting;if(bigSeen)bigNow?.()},{rootMargin:'-15% 0px'}).observe($('compare'));
 for(const d of document.querySelectorAll('details'))d.addEventListener('toggle',()=>{if(d.open)grow([...d.querySelectorAll('.bar u')],()=>0)});
-const change=()=>{draw();map?.update(s)};
+const change=()=>{countUse();draw();map?.update(s)};
 @@SOURCES@@
 $('cooling').innerHTML=Object.values(COOL).map(c=>`<div class="item"><h3>${c.name}</h3><p>${c.how}</p>${bar('Extra power',c.pue-1,.5,'+'+Math.round((c.pue-1)*100)+'%')}${bar('Water per kWh',c.wue,1.8,c.wue+' L',1)}</div>`).join('')+`<div class="item"><h3>A quick check with physics</h3><p>Evaporating a litre of water removes about 0.68 kWh of heat. Allowing for water drained to stop salts building up, that works out to about ${towerCheck().toFixed(1)} litres for each computer kWh, close to the ${COOL.tower.wue} used here. This is a simple estimate, not a full cooling model.</p></div>`;
 $('f').addEventListener('submit',e=>e.preventDefault());

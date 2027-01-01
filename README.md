@@ -6,7 +6,7 @@
 
 A 3D map of Malaysia for the public. Tap a state, drag the size slider and see what a data centre there would use and bring, then open the details for the full costs, benefits, rules and sources. It openly supports well-built data centres and shows the downsides.
 
-Open `index.html` in a browser. There is nothing to install, and it makes no network requests.
+Open `index.html` in a browser. There is nothing to install, and your copy makes no network requests. The live site counts visits with [GoatCounter](https://www.goatcounter.com/help/privacy), without cookies. It never sends what people pick.
 
 - `src/` holds the parts. `node build.mjs` joins them into `index.html`.
 - `node test.mjs` checks the calculations.

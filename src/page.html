@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Data centre near you</title>
+<link rel="canonical" href="https://adamfaiqfakhri.github.io/data-centre-near-you/">
 <meta name="claude:search" content="A 3D map of Malaysia. Tap a state and a data centre appears on it, with the electricity, tap water and permanent jobs in everyday terms. A slider changes its size and moves the pictures live. One button shows a better design, and the full costs, benefits and sources are below. Teal sea, pale land, yellow highlight. Also a data centre impact calculator.">
 <style>
 /* Archivo, SIL Open Font License 1.1, embedded so no request goes to a font server */
@@ -140,9 +141,25 @@ footer{background:#141410;color:#fff}footer .two{gap:32px 48px}footer h2{font-si
 <small>Figures checked on 26 December 2026. Rules and tariffs are changing quickly.</small></div></details>
 </main>
 <footer class="wrap"><div class="two">
-<div id="privacy"><h2>Privacy</h2><p>This site sets no cookies, saves nothing on your device, uses no tracking and asks for no personal details. What you pick stays in your browser until you close the page. The company hosting the page may keep standard visit logs.</p></div>
+<div id="privacy"><h2>Privacy</h2><p>This site sets no cookies, saves nothing on your device and asks for no personal details. What you pick stays in your browser until you close the page. The company hosting the page may keep standard visit logs.</p><p>The live site uses GoatCounter to count how many people open it and how many pick a state or change the design. It never sends what you picked. GoatCounter keeps totals for the time, page, the site you came from, browser, system, country, language and screen width. To avoid counting you twice, it holds your IP address and browser details in memory for up to 8 hours and does not save them. More at <a href="https://www.goatcounter.com/help/privacy">goatcounter.com/help/privacy</a>.</p><p>Last updated 1 January 2027.</p></div>
 <div id="terms"><h2>Terms of use</h2><p>This is an educational estimate, not engineering, legal, planning or investment advice. Figures come from the sources listed and may be wrong or out of date, so check them before relying on them. It describes typical designs, not any real site or company. Use it at your own risk.</p><p>Send corrections to <a href="https://github.com/adamfaiqfakhri">@adamfaiqfakhri</a> on GitHub. The map is a simplified drawing, with Sabah and Sarawak moved closer to fit and drawn smaller on phones, and markers do not show real sites or buildings. Company names belong to their owners. State shapes: Department of Statistics Malaysia. 3D library: three.js, MIT. Typeface: Archivo, SIL Open Font License.</p></div>
 </div></footer>
+<script>
+/* Anonymous visit counter (GoatCounter, no cookies), live site only, so copies and forks send nothing.
+   It counts the page view, plus "used" once per visit. What people pick is never sent. */
+let used=false;
+const sendUse=()=>window.goatcounter?.count?.({path:'used',title:'Used the map',event:true});
+function countUse(){if(!used){used=true;sendUse()}}
+if(location.hostname==='adamfaiqfakhri.github.io'){
+ const s=Object.assign(document.createElement('script'),{
+  async:true,src:'https://gc.zgo.at/count.v5.js',crossOrigin:'anonymous',
+  integrity:'sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ', /* the browser refuses the file if it is ever changed */
+  onload:()=>used&&sendUse() /* someone may use the page before this has loaded */
+ });
+ s.dataset.goatcounter='https://data-centre-near-you.goatcounter.com/count';
+ document.head.append(s);
+}
+</script>
 <script id="model">
 @@MODEL@@@@COMPANIES@@</script>
 <script>/* three.js r160, MIT License, Copyright 2010-2023 Three.js Authors */
